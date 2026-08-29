@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💗 From My Heart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="page">
+    <div class="card">
+      <h1>💗 From My Heart</h1>
+
+      <div id="typing"></div>
+      <span class="cursor"></span>
+
+      <a class="heart-btn" id="goBtn" href="final.html" data-fade-link style="display:none;">
+        <span class="heart-icon">❤️</span> One Last Thing
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const msg = `I don't love you in a simple way...
+
+I love you like you are my peace.
+Like you are my safe place.
+
+I love your smile.
+I love your voice.
+I love the way you exist.
+
+And honestly...
+You make everything feel better just by being you ❤️`;
+
+    const goBtn = document.getElementById("goBtn");
+
+    startTyping(msg, "typing", 35, () => {
+      goBtn.style.display = "inline-flex";
+    });
+  </script>
+  
+        <button class="heart-btn" id="musicBtn">
+            <span class="heart-icon">🎵</span> Play Music
+        </button>
+        <p style="margin-top:8px; font-size:14px; opacity:0.9;">
+        Tap the button on each page to keep the vibe ❤️
+        </p>
+
+        <audio id="music" loop>
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+</body>
+</html>

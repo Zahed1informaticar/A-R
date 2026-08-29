@@ -1,0 +1,374 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff2d55, #ff5c8a, #ff9aab);
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* ===== Page Fade ===== */
+.page {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.7s ease;
+}
+
+.page.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ===== Floating Hearts ===== */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear forwards;
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ===== Card ===== */
+.card {
+  position: relative;
+  z-index: 5;
+  width: min(900px, 92%);
+  margin: 70px auto;
+  padding: 35px 25px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+/* ===== Typing ===== */
+#typing {
+  white-space: pre-wrap;
+  min-height: 150px;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 26px;
+  background: white;
+  border-radius: 6px;
+  margin-left: 6px;
+  animation: blink 0.7s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ===== Heart Buttons ===== */
+.heart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px 24px;
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.92);
+  color: #ff2d55;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.music-emoji {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.music-text {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+
+
+.heart-btn:hover {
+  transform: scale(1.06);
+  background: white;
+}
+
+.heart-icon {
+  font-size: 20px;
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 12px 22px rgba(0,0,0,0.22);
+  transition: 0.25s;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+}
+
+/* ===== Popup / Lightbox ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(900px, 95%);
+  max-height: 85vh;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.close-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255,255,255,0.95);
+  color: #ff2d55;
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 1000;
+}
+
+
+/* =========================
+   LOCK PAGE (Secret Code)
+========================= */
+
+.lock-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle at top, #2a0f1f, #0b0610);
+  overflow: hidden;
+  font-family: system-ui, Arial;
+}
+
+.lock-card {
+  width: min(520px, 95vw);
+  padding: 28px 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  text-align: center;
+  animation: popIn 0.8s ease;
+}
+
+.lock-card h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  color: #ffd6e7;
+}
+
+.lock-card p {
+  margin: 0 0 18px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.lock-input {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.lock-input input {
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+.lock-input input::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+.lock-btn {
+  width: 54px;
+  height: 54px;
+  border: none;
+  cursor: pointer;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ff4d8d, #ff2f6d);
+  box-shadow: 0 12px 30px rgba(255, 60, 130, 0.35);
+  font-size: 20px;
+  transition: 0.2s ease;
+}
+
+.lock-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+
+
+button.heart-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+
+.hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+.error {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ff8fb6;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: 0.25s ease;
+}
+
+.error.show {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+/* Fade out when correct */
+.fade-out {
+  animation: fadeOut 0.7s ease forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+/* =========================
+   Floating Hearts Background
+========================= */
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hearts-bg::before,
+.hearts-bg::after {
+  content: "💗 💕 💖 💘 💝 💞";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  font-size: 24px;
+  opacity: 0.25;
+  animation: floatHearts 10s linear infinite;
+  white-space: nowrap;
+  filter: blur(0.2px);
+}
+
+.hearts-bg::after {
+  opacity: 0.18;
+  font-size: 30px;
+  animation-duration: 14s;
+  animation-delay: -6s;
+}
+
+@keyframes floatHearts {
+  0% { transform: translateY(0) translateX(-10%); }
+  100% { transform: translateY(-220vh) translateX(10%); }
+}

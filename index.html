@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secret Code 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lock-page">
+
+  <!-- Floating Hearts Background -->
+  <div class="hearts-bg"></div>
+
+  <div class="lock-card">
+    <h1>💌 Enter the Secret Code</h1>
+    <p>
+      This little place was made for someone special…<br>
+      Only the right heart can enter ❤️
+    </p>
+
+    <div class="lock-input">
+      <input id="codeInput" type="password" placeholder="Type the code..." autocomplete="off">
+      <button class="heart-btn" id="enterBtn">💗</button>
+    </div>
+
+    <div class="hint">
+      Hint: A date that means everything ✨
+    </div>
+
+    <div class="error" id="errorMsg">Wrong code… try again 💔</div>
+  </div>
+
+  <script>
+    // ✨ Put the secret code here
+const SECRET_HASH = "MTMvMS8yMDA5"; // encoded version of 13/1/2009
+
+const input = document.getElementById("codeInput");
+const btn = document.getElementById("enterBtn");
+const error = document.getElementById("errorMsg");
+
+function decode(str){
+  return atob(str);
+}
+
+function go() {
+  const val = input.value.trim();
+
+  if (val === decode(SECRET_HASH)) {
+    error.classList.remove("show");
+    document.body.classList.add("fade-out");
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 700);
+
+  } else {
+    error.classList.add("show");
+    input.value = "";
+    input.focus();
+  }
+}
+
+btn.addEventListener("click", go);
+
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") go();
+});
+  </script>
+</body>
+</html>

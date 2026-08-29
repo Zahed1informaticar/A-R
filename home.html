@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 For You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="page">
+    <div class="card">
+      <h1>💌 A Message For My Soul</h1>
+
+      <div id="typing"></div>
+      <span class="cursor"></span>
+
+        <button class="heart-btn music-btn" id="musicBtn" type="button">
+          <span class="music-emoji">🎵</span>
+          <span class="music-text">Play Music</span>
+        </button>
+
+        <p style="margin-top:8px; font-size:14px; opacity:0.9;">
+        Tap the button on each page to keep the vibe ❤️
+        </p>   
+
+      <br>
+
+      <a class="heart-btn" id="goBtn" href="memories.html" data-fade-link style="display:none;">
+        <span class="heart-icon">❤️</span> Continue
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const msg = `Hey love ❤️
+
+I made this little website just for you.
+
+I just want you to know something...
+You are not just a part of my life.
+
+You are the most beautiful thing that ever happened to me.`;
+
+    const goBtn = document.getElementById("goBtn");
+
+    startTyping(msg, "typing", 40, () => {
+      goBtn.style.display = "inline-flex";
+    });
+  </script>
+
+</body>
+</html>
